@@ -93,7 +93,7 @@ EXAMPLES = r"""
 - name: Disassociate a web ACL using the compound identifier
   amazon.cloud.wafv2_web_acl_association:
     state: absent
-    identifier: 'arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/my-load-balancer/50dc6c495c0c9188|arn:aws:wafv2:us-east-1:123456789012:regional/webacl/my-web-acl/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111'
+    identifier: 'arn:aws:elasticloadbalancing:us-east-1:123456789012:loadbalancer/app/my-lb/abc|arn:aws:wafv2:us-east-1:123456789012:regional/webacl/acl/def'
 """
 
 RETURN = r"""
