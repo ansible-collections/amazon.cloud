@@ -529,14 +529,10 @@ class CloudControlResource(object):
 
     def get_identifier(self, identifier: dict, primary_identifier: list):
         for id in primary_identifier:
-            if id in self.IDENTIFIER_NAME_OVERRIDES:
-                identifier[self.IDENTIFIER_NAME_OVERRIDES[id]] = self.module.params.get(
-                    id
-                )
-            else:
-                identifier[
-                    snake_to_camel(id, capitalize_first=True)
-                ] = self.module.params.get(id)
+            opt = self.IDENTIFIER_NAME_OVERRIDES.get(
+                id, snake_to_camel(id, capitalize_first=True)
+            )
+            identifier[opt] = self.module.params.get(id)
         return json.dumps(identifier)
 
 
