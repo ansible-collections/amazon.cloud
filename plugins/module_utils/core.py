@@ -520,14 +520,19 @@ class CloudControlResource(object):
 
         return results
 
+    # Property names whose correct Cloud Control casing differs from the
+    # generic snake_to_camel() conversion (e.g. embedded acronyms).
+    IDENTIFIER_NAME_OVERRIDES = {
+        "acl_name": "ACLName",
+        "web_acl_arn": "WebACLArn",
+    }
+
     def get_identifier(self, identifier: dict, primary_identifier: list):
         for id in primary_identifier:
-            if id == "acl_name":
-                identifier["ACLName"] = self.module.params.get("acl_name")
-            else:
-                identifier[
-                    snake_to_camel(id, capitalize_first=True)
-                ] = self.module.params.get(id)
+            opt = self.IDENTIFIER_NAME_OVERRIDES.get(
+                id, snake_to_camel(id, capitalize_first=True)
+            )
+            identifier[opt] = self.module.params.get(id)
         return json.dumps(identifier)
 
 
