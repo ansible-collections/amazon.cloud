@@ -1,0 +1,5 @@
+---
+minor_changes:
+  - rds_global_cluster - Document that Aurora global database failover and switchover
+    are unsupported in this Cloud Control module and direct users to
+    amazon.aws.rds_cluster for those operations.
