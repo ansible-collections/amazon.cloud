@@ -19,7 +19,7 @@ description:
 notes:
 - Imperative Aurora global database failover and switchover
     (C(FailoverGlobalCluster) / C(SwitchoverGlobalCluster)) are not exposed by AWS
-    Cloud Control and are therefore unsupported in this module.
+    Cloud Control and are not supported in this module.
 - For failover or switchover of an Aurora global database, use
     M(amazon.aws.rds_cluster) instead of this module.
 seealso:
