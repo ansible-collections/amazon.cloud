@@ -14,6 +14,19 @@ short_description: Creates and manages an Amazon Aurora global database spread a
 description:
 - Creates and manages an Amazon Aurora global database spread across multiple AWS
     Regions.
+- This module is backed by AWS Cloud Control and supports declarative create, update,
+    delete, and read operations only.
+notes:
+- Imperative Aurora global database failover and switchover
+    (C(FailoverGlobalCluster) / C(SwitchoverGlobalCluster)) are not exposed by AWS
+    Cloud Control and are not supported in this module.
+- For failover or switchover of an Aurora global database, use
+    M(amazon.aws.rds_cluster) instead of this module.
+seealso:
+    - module: amazon.aws.rds_cluster
+      description: Manage Aurora DB clusters, including global database failover/switchover.
+    - module: amazon.aws.rds_global_cluster_info
+      description: Gather information about Aurora global database clusters.
 options:
     deletion_protection:
         description:
